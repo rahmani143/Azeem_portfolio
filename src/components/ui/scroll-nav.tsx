@@ -56,7 +56,7 @@ export const ScrollNav = () => {
   };
 
   return (
-    <div className="fixed left-6 md:left-12 lg:left-20 top-1/2 -translate-y-1/2 z-[100] hidden md:flex flex-col gap-4 pl-4 pr-[500px] pointer-events-auto">
+    <div className="fixed left-6 md:left-12 lg:left-20 top-[220px] z-[100] hidden md:flex flex-col gap-4 pl-4 pr-[500px] pointer-events-auto">
       {sections.map(({ id, label }) => {
         const isActive = activeSection === id;
 
