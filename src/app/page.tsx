@@ -1,6 +1,6 @@
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 import { Navbar } from "@/components/ui/navbar";
-// SocialSidebar removed: social links moved into mobile drawer
+import { SocialSidebar } from "@/components/ui/social-sidebar";
 import { BackgroundLayer } from "@/components/ui/background-layer";
 import { TechStackMarquee } from "@/components/ui/tech-stack-marquee";
 import { AchievementsSection } from "@/components/ui/achievements-section";
@@ -73,6 +73,7 @@ export default function Home() {
     <main className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white selection:bg-[#0080ff] dark:selection:bg-[#00f0ff] selection:text-white dark:selection:text-black relative">
       <BackgroundLayer />
       
+      <SocialSidebar />
       <div className="relative z-10 w-full">
         <Navbar />
         <ScrollNav />
