@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/theme-provider";
 import { FallingPattern } from "@/components/ui/falling-pattern";
 import { BubbleBackground } from "@/components/ui/bubble-background";
 import { ScrollVideoBackground } from "@/components/ui/scroll-video-background";
@@ -10,8 +10,9 @@ export const BackgroundLayer = () => {
   const { theme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
-    setMounted(true);
+    setMounted(true); // eslint-disable-line react-hooks/set-state-in-effect
   }, []);
 
   if (!mounted) {

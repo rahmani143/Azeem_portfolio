@@ -1,7 +1,7 @@
 "use client";
 
-import { Sun, Moon, Settings, Mountain } from 'lucide-react';
-import { useTheme } from "next-themes";
+import { Sun, Moon, Mountain } from 'lucide-react';
+import { useTheme } from "@/components/theme-provider";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +10,7 @@ export const ThemeToggle = () => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    setMounted(true); // eslint-disable-line react-hooks/set-state-in-effect
   }, []);
 
   if (!mounted) {

@@ -27,11 +27,24 @@ export const CardContainer = ({
     containerRef.current.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
   };
 
-  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseEnter = () => {
     setIsMouseEntered(true);
   };
 
-  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleTouchStart = () => {
+    setIsMouseEntered(true);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!containerRef.current) return;
+    const touch = e.touches[0];
+    const { left, top, width, height } = containerRef.current.getBoundingClientRect();
+    const x = (touch.clientX - left - width / 2) / 25;
+    const y = (touch.clientY - top - height / 2) / 25;
+    containerRef.current.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+  };
+
+  const handleMouseLeave = () => {
     if (!containerRef.current) return;
     setIsMouseEntered(false);
     containerRef.current.style.transform = `rotateY(0deg) rotateX(0deg)`;
@@ -48,6 +61,9 @@ export const CardContainer = ({
           onMouseEnter={handleMouseEnter}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleMouseLeave}
           className={cn(
             "flex items-center justify-center relative transition-all duration-200 ease-out",
             className
@@ -80,23 +96,25 @@ export const CardBody = ({
   );
 };
 
-export const CardItem = ({
-  as: Tag = "div",
+type CardItemProps<T extends React.ElementType = "div"> = {
+  as?: T;
+  children: React.ReactNode;
+  className?: string;
+  translateZ?: number | string;
+  translateX?: number | string;
+  translateY?: number | string;
+} & Omit<React.ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
+
+export function CardItem<T extends React.ElementType = "div">({
+  as,
   children,
   className,
   translateZ = 0,
   translateX = 0,
   translateY = 0,
   ...rest
-}: {
-  as?: any;
-  children: React.ReactNode;
-  className?: string;
-  translateZ?: number | string;
-  translateX?: number | string;
-  translateY?: number | string;
-  [key: string]: any;
-}) => {
+}: CardItemProps<T>) {
+  const Tag = as || "div";
   const ref = useRef<HTMLDivElement>(null);
   const [isMouseEntered] = useMouseEnter();
 

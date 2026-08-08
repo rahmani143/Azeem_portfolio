@@ -4,7 +4,7 @@ import React, { useRef, useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Icosahedron } from "@react-three/drei";
 import * as THREE from "three";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/theme-provider";
 
 const AbstractMesh = () => {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -12,7 +12,7 @@ const AbstractMesh = () => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    setMounted(true); // eslint-disable-line react-hooks/set-state-in-effect
   }, []);
 
   const meshColor = mounted && resolvedTheme === "light" ? "#0080ff" : "#00f0ff";

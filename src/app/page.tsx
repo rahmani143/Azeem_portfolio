@@ -1,8 +1,6 @@
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 import { Navbar } from "@/components/ui/navbar";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { FlowHoverButton } from "@/components/ui/flow-hover-button";
-import { SocialSidebar } from "@/components/ui/social-sidebar";
+// SocialSidebar removed: social links moved into mobile drawer
 import { BackgroundLayer } from "@/components/ui/background-layer";
 import { TechStackMarquee } from "@/components/ui/tech-stack-marquee";
 import { AchievementsSection } from "@/components/ui/achievements-section";
@@ -11,6 +9,7 @@ import { ScrollNav } from "@/components/ui/scroll-nav";
 import { ContactSection } from "@/components/ui/contact-section";
 import { CertificationsSection } from "@/components/ui/certifications-section";
 import { ScrollVideoBackground } from "@/components/ui/scroll-video-background";
+import { AboutSection } from "@/components/ui/about-section";
 
 const allProjects = [
   {
@@ -76,7 +75,6 @@ export default function Home() {
       
       <div className="relative z-10 w-full">
         <Navbar />
-        <SocialSidebar />
         <ScrollNav />
 
         {/* HERO SECTION */}
@@ -107,44 +105,22 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ABOUT SECTION (Solid) */}
-        <section id="about" className="relative w-full py-32 bg-white dark:bg-transparent">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white font-mono">
-                <span className="text-[#0080ff] dark:text-[#00f0ff]">01.</span> About Me
-              </h2>
-              <div className="h-px bg-gray-200 dark:bg-[#222] flex-grow ml-6"></div>
-            </div>
-            
-            <div className="text-gray-600 dark:text-gray-400 leading-relaxed space-y-6 text-lg">
-              <p>
-                I am a software engineer and <strong>NIT Warangal</strong> student specializing in backend architectures, computer vision, and agentic AI. I design software systems that process real-time data streams and execute complex AI workflows. My experience includes building asynchronous Python pipelines at <strong>KFUPM</strong> and deploying deep learning models on hardware-restricted platforms.
-              </p>
-              <p>
-                I prioritize system efficiency and low-latency performance. I am currently developing <strong>Drishti OS</strong>, a multi-task computer vision pipeline for simultaneous facial recognition and anomaly identification. I optimized this system to cut execution time by 50% while keeping peak memory consumption strictly under 2GB. When you review my projects, you will see scalable solutions verified by concrete metrics.
-              </p>
-              <p>
-                I actively build software that interfaces with physical systems and complex data models. If you examine my recent work, you will find a real-time predictive modeling system built with <strong>Rust</strong> that improved forecasting accuracy by 18%. I write clean, optimized code and construct precise software systems designed for speed and reliability.
-              </p>
-            </div>
-          </div>
-        </section>
+        <AboutSection />
 
         {/* WORK SECTION (Translucent) */}
-        <section id="work" className="relative w-full py-32 bg-white/40 dark:bg-transparent backdrop-blur-2xl dark:backdrop-blur-none">
+        <section id="work" className="relative w-full py-20 sm:py-28 bg-white/40 dark:bg-transparent backdrop-blur-2xl dark:backdrop-blur-none">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center mb-12">
+            <div className="flex items-center mb-10 sm:mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white font-mono">
                 <span className="text-[#0080ff] dark:text-[#00f0ff]">02.</span> Selected Work
               </h2>
               <div className="h-px bg-gray-200 dark:bg-[#222] flex-grow ml-6"></div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {allProjects.map((project) => (
                 <CardContainer key={project.id} className="w-full">
-                  <CardBody className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#222] hover:border-[#0080ff] dark:hover:border-[#00f0ff]/40 transition-colors duration-300 rounded-xl p-6 w-full flex flex-col h-full shadow-2xl">
+                  <CardBody className="group bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#222] rounded-xl p-6 w-full flex flex-col h-full shadow-2xl transition-all duration-300 touch-none sm:touch-auto">
                     <CardItem translateZ="50" className="text-2xl font-bold text-black dark:text-white mb-2">
                       {project.title}
                     </CardItem>
@@ -176,7 +152,7 @@ export default function Home() {
         </section>
 
         {/* ACHIEVEMENTS SECTION (Solid) */}
-        <section id="achievements" className="relative w-full py-32 bg-white dark:bg-transparent">
+        <section id="achievements" className="relative w-full py-20 sm:py-32 bg-white dark:bg-transparent">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white font-mono">
@@ -190,7 +166,7 @@ export default function Home() {
         </section>
 
         {/* CAREER SECTION (Translucent) */}
-        <section id="career" className="relative w-full py-32 bg-white/40 dark:bg-transparent backdrop-blur-2xl dark:backdrop-blur-none">
+        <section id="career" className="relative w-full py-20 sm:py-32 bg-white/40 dark:bg-transparent backdrop-blur-2xl dark:backdrop-blur-none">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white font-mono">
@@ -223,7 +199,7 @@ export default function Home() {
         </section>
 
         {/* EDUCATION SECTION (Solid) */}
-        <section id="education" className="relative w-full py-32 bg-white dark:bg-transparent">
+        <section id="education" className="relative w-full py-20 sm:py-32 bg-white dark:bg-transparent">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white font-mono">
@@ -252,7 +228,7 @@ export default function Home() {
         </section>
 
         {/* CERTIFICATIONS SECTION (Translucent) */}
-        <section id="certifications" className="relative w-full py-32 bg-white/40 dark:bg-transparent backdrop-blur-2xl dark:backdrop-blur-none">
+        <section id="certifications" className="relative w-full py-20 sm:py-32 bg-white/40 dark:bg-transparent backdrop-blur-2xl dark:backdrop-blur-none">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white font-mono">
@@ -266,7 +242,7 @@ export default function Home() {
         </section>
 
         {/* SKILLS SECTION (Solid) */}
-        <section id="skills" className="relative w-full py-32 bg-white dark:bg-transparent">
+        <section id="skills" className="relative w-full py-20 sm:py-32 bg-white dark:bg-transparent">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white font-mono">
@@ -279,7 +255,7 @@ export default function Home() {
         </section>
 
         {/* CONTACT SECTION (Translucent) */}
-        <section id="contact" className="relative w-full py-32 bg-white/40 dark:bg-transparent backdrop-blur-2xl dark:backdrop-blur-none">
+        <section id="contact" className="relative w-full py-20 sm:py-32 bg-white/40 dark:bg-transparent backdrop-blur-2xl dark:backdrop-blur-none">
           <ContactSection />
         </section>
         
