@@ -156,11 +156,11 @@ export const Navbar = () => {
     <>
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-[100] py-6 pointer-events-none transition-all duration-500 ease-in-out",
+          "fixed top-0 inset-x-0 z-50 w-full bg-white/90 dark:bg-black/90 backdrop-blur-xl shadow-sm transition-all duration-500 ease-in-out",
           isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         )}
       >
-        <div className="w-full max-w-7xl mx-auto px-4 flex items-center justify-between gap-2">
+        <div className="w-full max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <button
               type="button"

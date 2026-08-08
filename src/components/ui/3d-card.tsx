@@ -115,7 +115,7 @@ export function CardItem<T extends React.ElementType = "div">({
   ...rest
 }: CardItemProps<T>) {
   const Tag = as || "div";
-  const ref = useRef<React.ElementRef<T> | null>(null);
+  const ref = useRef<HTMLElement | null>(null);
   const [isMouseEntered] = useMouseEnter();
 
   useEffect(() => {

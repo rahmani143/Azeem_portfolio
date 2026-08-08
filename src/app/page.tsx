@@ -1,6 +1,5 @@
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
 import { Navbar } from "@/components/ui/navbar";
-import { SocialSidebar } from "@/components/ui/social-sidebar";
 import { BackgroundLayer } from "@/components/ui/background-layer";
 import { TechStackMarquee } from "@/components/ui/tech-stack-marquee";
 import { AchievementsSection } from "@/components/ui/achievements-section";
@@ -73,19 +72,19 @@ export default function Home() {
     <main className="min-h-screen bg-white dark:bg-transparent text-black dark:text-white selection:bg-[#0080ff] dark:selection:bg-[#00f0ff] selection:text-white dark:selection:text-black relative">
       <BackgroundLayer />
       
-      <SocialSidebar />
       <div className="relative z-10 w-full">
         <Navbar />
         <ScrollNav />
 
         {/* HERO SECTION */}
-        <section id="hero" className="relative w-full min-h-screen flex flex-col pt-0 bg-transparent">
+        <section id="hero" className="relative w-full min-h-screen flex flex-col pt-6 md:pt-8 bg-transparent">
           <TechStackMarquee />
           
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex-grow flex flex-col lg:flex-row items-center justify-between mt-12 pb-24 gap-8">
-            <div className="max-w-3xl w-full">
-              <h2 className="text-[#0080ff] dark:text-[#00f0ff] font-mono mb-4 text-lg">Hi, my name is</h2>
-              <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 text-black dark:text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex-grow pb-24 grid grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)] gap-x-8 gap-y-8 items-start">
+            <div className="hidden md:block w-14 lg:w-16" />
+            <div className="max-w-3xl w-full flex flex-col gap-4">
+              <h2 className="text-[#0080ff] dark:text-[#00f0ff] font-mono text-lg">Hi, my name is</h2>
+              <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-black dark:text-white">
                 Ibrahim Azeem Mohammed.
               </h1>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 text-gray-700 dark:text-gray-400">
