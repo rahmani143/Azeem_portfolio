@@ -103,7 +103,7 @@ type CardItemProps<T extends React.ElementType = "div"> = {
   translateZ?: number | string;
   translateX?: number | string;
   translateY?: number | string;
-} & Omit<React.ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
+} & Omit<React.ComponentPropsWithRef<T>, "as" | "children" | "className">;
 
 export function CardItem<T extends React.ElementType = "div">({
   as,
@@ -115,7 +115,7 @@ export function CardItem<T extends React.ElementType = "div">({
   ...rest
 }: CardItemProps<T>) {
   const Tag = as || "div";
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<React.ElementRef<T> | null>(null);
   const [isMouseEntered] = useMouseEnter();
 
   useEffect(() => {
