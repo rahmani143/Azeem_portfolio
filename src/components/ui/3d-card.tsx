@@ -132,14 +132,14 @@ export function CardItem<T extends React.ElementType = "div">({
     handleAnimations();
   }, [isMouseEntered, translateX, translateY, translateZ]);
 
-  return (
-    <Component
-      ref={ref}
-      className={cn("transition duration-200 ease-out", className)}
-      {...rest}
-    >
-      {children}
-    </Component>
+  return React.createElement(
+    Component,
+    {
+      ref,
+      className: cn("transition duration-200 ease-out", className),
+      ...rest,
+    },
+    children
   );
 };
 
