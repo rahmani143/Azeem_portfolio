@@ -115,6 +115,7 @@ export function CardItem<T extends React.ElementType = "div">({
   ...rest
 }: CardItemProps<T>) {
   const Tag = as || "div";
+  const Component = Tag as React.ElementType;
   const ref = useRef<HTMLElement | null>(null);
   const [isMouseEntered] = useMouseEnter();
 
@@ -132,13 +133,13 @@ export function CardItem<T extends React.ElementType = "div">({
   }, [isMouseEntered, translateX, translateY, translateZ]);
 
   return (
-    <Tag
+    <Component
       ref={ref}
       className={cn("transition duration-200 ease-out", className)}
       {...rest}
     >
       {children}
-    </Tag>
+    </Component>
   );
 };
 
