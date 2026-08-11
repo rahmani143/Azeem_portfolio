@@ -56,14 +56,14 @@ export const ScrollNav = () => {
   };
 
   return (
-    <div className="fixed left-6 md:left-12 lg:left-20 top-[220px] z-[100] hidden md:flex flex-col gap-4 pl-4 pr-[500px] pointer-events-auto">
+    <div className="fixed left-6 md:left-12 lg:left-20 top-[220px] z-[100] hidden md:flex flex-col gap-4 pl-4 pr-4 pointer-events-none">
       {sections.map(({ id, label }) => {
         const isActive = activeSection === id;
 
         return (
           <div 
             key={id} 
-            className="relative flex items-center group cursor-pointer" 
+            className="relative flex items-center group cursor-pointer pointer-events-auto" 
             onClick={() => handleClick(id)}
           >
             {/* Diamond Indicator */}

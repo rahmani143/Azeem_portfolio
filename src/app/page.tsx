@@ -74,13 +74,13 @@ export default function Home() {
       
       <div className="relative z-10 w-full">
         <Navbar />
-        <div className="relative z-40 mt-16">
+        <div className="relative z-40 mt-0">
           <TechStackMarquee />
         </div>
         <ScrollNav />
 
         {/* HERO SECTION */}
-        <section id="hero" className="relative w-full min-h-screen flex flex-col pt-32 md:pt-36 bg-transparent">
+        <section id="hero" className="relative w-full min-h-screen flex flex-col pt-16 md:pt-20 bg-transparent">
           
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex-grow pb-24 grid grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)] gap-x-8 gap-y-8 items-start">
             <div className="hidden md:block w-14 lg:w-16" />

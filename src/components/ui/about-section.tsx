@@ -23,8 +23,7 @@ export const AboutSection = () => {
             I am a software engineer and <strong>NIT Warangal</strong> student specializing in backend architectures, computer vision, and agentic AI. I design software systems that process real-time data streams and execute complex AI workflows.
           </p>
 
-          {expanded ? (
-            <>
+          <div className={`${expanded ? "block" : "hidden"} md:block space-y-6`}>
               <p>
                 My experience includes building asynchronous Python pipelines at <strong>KFUPM</strong> and deploying deep learning models on hardware-restricted platforms.
               </p>
@@ -34,14 +33,13 @@ export const AboutSection = () => {
               <p>
                 I actively build software that interfaces with physical systems and complex data models. If you examine my recent work, you will find a real-time predictive modeling system built with <strong>Rust</strong> that improved forecasting accuracy by 18%. I write clean, optimized code and construct precise software systems designed for speed and reliability.
               </p>
-            </>
-          ) : null}
+          </div>
         </div>
 
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="mt-8 inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-white/10 bg-white dark:bg-black/20 px-5 py-3 text-sm font-semibold text-black dark:text-white transition-all duration-300 hover:border-[#0080ff] dark:hover:border-[#00f0ff] hover:bg-[#0080ff]/10 dark:hover:bg-[#00f0ff]/10"
+          className="md:hidden mt-8 inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-white/10 bg-white dark:bg-black/20 px-5 py-3 text-sm font-semibold text-black dark:text-white transition-all duration-300 hover:border-[#0080ff] dark:hover:border-[#00f0ff] hover:bg-[#0080ff]/10 dark:hover:bg-[#00f0ff]/10"
         >
           {expanded ? "Read Less ▲" : "Read More ▼"}
         </button>

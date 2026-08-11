@@ -156,7 +156,7 @@ export const Navbar = () => {
     <>
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-50 w-full bg-white/90 dark:bg-black/90 backdrop-blur-xl shadow-sm transition-all duration-500 ease-in-out",
+          "fixed top-0 inset-x-0 z-50 w-full bg-transparent transition-all duration-500 ease-in-out",
           isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         )}
       >
