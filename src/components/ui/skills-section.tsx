@@ -6,12 +6,22 @@ import { motion } from "framer-motion";
 const skillCategories = [
   {
     title: "AI & Machine Learning",
-    skills: ["Google Agent Development Kit (ADK)", "Google AI SDK (Gemini)", "Scikit-learn", "OpenCV", "YOLOv8", "ArcFace", "OCR and ANPR", "NLP and Neural Networks"],
+    skills: ["Google Agent Development Kit (ADK)", "Google AI SDK (Gemini)", "Scikit-learn", "OpenCV", "YOLOv8", "YOLOv11", "RT-DETR", "PyTorch", "TensorFlow", "Roboflow", "ArcFace", "OCR and ANPR", "RapidOCR", "Faster-Whisper", "RAG", "NLP and Neural Networks"],
     className: "lg:col-span-2",
   },
   {
     title: "Programming Languages",
-    skills: ["Python", "C++", "Micro Python", "SQL", "HTML and CSS", "JavaScript"],
+    skills: ["Python", "C/C++", "Embedded C", "MicroPython", "SQL", "ABAP", "Bash", "HTML and CSS", "JavaScript"],
+    className: "lg:col-span-1",
+  },
+  {
+    title: "Imaging & Embedded Systems",
+    skills: ["Hyperspectral and Multispectral Imaging", "Thermal Imaging (FLIR)", "Real-Time Video Processing", "Frequency-Domain Processing (FFT)", "Canny and Hough Transforms", "Camera and Radiometric Calibration", "Arduino", "USB Interfaces", "TensorRT", "CUDA (conceptual)", "NVIDIA Jetson Nano (conceptual)"],
+    className: "lg:col-span-2",
+  },
+  {
+    title: "Enterprise Systems & Cloud",
+    skills: ["SAP Business Technology Platform (BTP)", "ABAP RAP", "SAP S/4HANA Cloud", "ABAP SQL", "Entity Manipulation Language (EML)", "Docker"],
     className: "lg:col-span-1",
   },
   {

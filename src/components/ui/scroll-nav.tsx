@@ -7,12 +7,13 @@ const sections = [
   { id: "hero", label: "00. Intro" },
   { id: "about", label: "01. About" },
   { id: "work", label: "02. Work" },
-  { id: "achievements", label: "03. Achievements" },
-  { id: "career", label: "04. Career" },
-  { id: "education", label: "05. Education" },
-  { id: "certifications", label: "06. Certifications" },
-  { id: "skills", label: "07. Skills" },
-  { id: "contact", label: "08. Contact" },
+  { id: "research", label: "03. Research & Development" },
+  { id: "achievements", label: "04. Achievements" },
+  { id: "career", label: "05. Career" },
+  { id: "education", label: "06. Education" },
+  { id: "certifications", label: "07. Certifications" },
+  { id: "skills", label: "08. Skills" },
+  { id: "contact", label: "09. Contact" },
 ];
 
 export const ScrollNav = () => {

@@ -5,6 +5,12 @@ import { motion } from "framer-motion";
 
 const certifications = [
   {
+    title: "OpenCV University Beginners Course",
+    issuer: "OpenCV University",
+    date: "Oct 2026",
+    skills: ["OpenCV"],
+  },
+  {
     title: "Certified in Pandas (Python Data Analysis Library)",
     issuer: "Kaggle",
     date: "Jul 2025",
